@@ -10,12 +10,16 @@
   "author": "Possibility990",
   "license": "MIT",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cloudinary": "^2.9.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.17.0",
     "multer": "^2.1.0",
+    "nigeria-inec-geo": "^1.0.0",
     "streamifier": "^0.1.1"
   },
   "devDependencies": {

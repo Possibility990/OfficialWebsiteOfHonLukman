@@ -1,4 +1,4 @@
-const Achievement = require('../models/achievements');
+const Achievement = require('../models/achievement');
 const uploadToCloudinary = require('../utils/uploadToCloudinary')
 
 

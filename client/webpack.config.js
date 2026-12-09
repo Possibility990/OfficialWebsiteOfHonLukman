@@ -32,7 +32,7 @@ module.exports = {
         ]
     },
     
-      // <- HERE
+      //  HERE
   performance: {
     hints: false
   },
@@ -163,15 +163,44 @@ module.exports = {
             filename: 'human-capital-development.html',
             template: './src/human-capital-development.html',
         }),
+
         new HtmlWebpackPlugin({
             title: 'Webpack App',
             filename: 'agriculture.html',
             template: './src/agriculture.html',
         }),
+
         new HtmlWebpackPlugin({
             title: 'Webpack App',
             filename: 'bills-motion.html',
             template: './src/bills-motion.html',
+        }),
+
+        new HtmlWebpackPlugin({
+            title: 'Webpack App',
+            filename: 'login.html',
+            template: './src/login.html',
+        }),
+        new HtmlWebpackPlugin({
+            title: 'Webpack App',
+            filename: 'sign-up.html',
+            template: './src/sign-up.html',
+        }),
+
+        new HtmlWebpackPlugin({
+        title: 'Webpack App',
+        filename: 'situation-room.html',
+        template: './src/situation-room.html',
+        }),
+        new HtmlWebpackPlugin({
+        title: 'Webpack App',
+        filename: 'situation-management.html',
+        template: './src/situation-management.html',
+        }),
+        new HtmlWebpackPlugin({
+        title: 'Webpack App',
+        filename: 'submit-result.html',
+        template: './src/submit-result.html',
         }),
       
         new MiniCssExtractPlugin(),

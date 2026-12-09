@@ -1,0 +1,130 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+.auth-page{
+    background-color: #1c1c4a; 
+    font-family: Arial, Helvetica, sans-serif;
+    scroll-behavior: smooth;
+
+     
+
+}
+
+
+.auth-page a{
+    text-decoration: none;
+}
+.auth-page a:hover{
+    text-decoration: none;
+    color: green;
+}
+
+.auth-page .container{
+
+    margin-top:150px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #ffff;
+    width: 70%;
+    box-shadow:1px 1px 2px 3px rgb(96, 93, 93);
+    border-radius: 10px;   
+   
+   
+   
+}
+
+@media (min-width:786px) {
+    .auth-page .container{
+    
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #ffff;
+    width: 40%;
+    box-shadow:2px 1px 2px 4px rgb(178, 171, 171);
+    /* height: 100vh; */
+    border-radius: 10px; 
+     
+}
+    
+}
+.auth-page .input-group{
+    margin-bottom: 15px;
+    margin-left: 15px;
+    margin-top: 10px;
+    border: none;
+}
+
+.auth-page .input-group label{
+    display:block ;
+    color: black;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.auth-page .input-group input{
+    padding: 10px;
+    border-radius:8px;
+    width: 95%;
+    box-sizing: border-box;
+    margin: auto;
+    outline: none;
+    border: 0.5px  solid;
+
+}
+
+.auth-page #submit-div{
+    /* border: 1px red solid; */
+    box-sizing: border-box;
+}
+
+.auth-page #submit{
+    background-color: rgb(24, 38, 74);
+    border: none;
+    padding: 14px;
+    margin: auto;
+    width: 95%;
+    color: white;
+    font-size: 18px;
+    
+}
+
+.auth-page #submit:hover{
+    background-color: rgb(31, 46, 84);
+}
+
+
+.auth-page #login-container{
+    margin-top: 20px;
+}
+
+
+.auth-page #sign-in{
+    text-align: center;
+    margin-bottom: 10px;
+  
+   
+}
+
+.auth-page select{
+    width: 95%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px black solid;
+    border-radius: 8px;
+}
+
+.auth-page h2{
+    text-align: center;
+    margin-top: 15px;
+   
+}
+
+.auth-page input:focus{
+    border: green 1.5px solid;
+}
+

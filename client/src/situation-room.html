@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ayiwola Federal Constituency Election Results Situation Room">
+    <title>Ayiwola Election Situation Room</title>
+</head>
+
+<body class="election-broadcast" data-contest-id="6b04688646ef1ac0c058ee10">
+
+    <main class="broadcast-wrapper">
+
+        <!-- HEADER -->
+        <header class="broadcast-header">
+            <div class="broadcast-brand">
+                <div class="broadcast-logo">AY</div>
+                <div>
+                    <h1>AYIWOLA ELECTION SITUATION ROOM</h1>
+                    <p>2027 GENERAL ELECTION</p>
+                </div>
+            </div>
+
+            <div class="broadcast-live">
+                <span class="live-indicator"></span>
+                LIVE RESULTS MONITOR
+            </div>
+        </header>
+
+        <!-- ELECTION TITLE -->
+        <section class="broadcast-election-heading">
+            <p>HOUSE OF REPRESENTATIVES</p>
+            <h2>AYIWOLA FEDERAL CONSTITUENCY</h2>
+            <span>IWO · AYEDIRE · OLA-OLUWA</span>
+        </section>
+
+        <!-- OVERALL STATISTICS -->
+        <section class="broadcast-stats">
+            <div class="broadcast-stat">
+                <span class="stat-label">TOTAL POLLING UNITS</span>
+                <strong id="totalPollingUnits">299</strong>
+            </div>
+
+            <div class="broadcast-stat">
+                <span class="stat-label">RESULTS RECEIVED</span>
+                <strong id="resultsReceived">--</strong>
+            </div>
+
+            <div class="broadcast-stat">
+                <span class="stat-label">OUTSTANDING</span>
+                <strong id="resultsOutstanding">--</strong>
+            </div>
+
+            <div class="broadcast-stat">
+                <span class="stat-label">COLLECTION PROGRESS</span>
+                <strong id="collectionProgress">--%</strong>
+            </div>
+        </section>
+
+            <!-- OVERALL CANDIDATE RESULTS -->
+        <section class="broadcast-overall">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">CONSTITUENCY-WIDE</span>
+                    <h2>OVERALL RESULTS</h2>
+                </div>
+                <span class="result-status" id="overallStatus">
+                    AWAITING RESULTS
+                </span>
+            </div>
+
+            <div class="candidate-results" id="overallCandidateResults">
+                <!-- Candidate cards generated dynamically -->
+            </div>
+        </section>
+
+            <!-- LGA BREAKDOWN -->
+        <section class="broadcast-lga-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">GEOGRAPHICAL BREAKDOWN</span>
+                    <h2>RESULTS BY LOCAL GOVERNMENT</h2>
+                </div>
+            </div>
+
+            <div class="lga-results-grid" id="lgaResults">
+                <!-- LGA cards generated dynamically -->
+            </div>
+    </section>
+
+        <!-- FOOTER -->
+        <footer class="broadcast-footer">
+            <div>
+                <strong>AYIWOLA FEDERAL CONSTITUENCY</strong>
+                <span>Election Results Monitoring</span>
+            </div>
+
+            <div class="broadcast-update">
+                <span id="lastUpdated">Waiting for data...</span>
+                <span id="connectionStatus">CONNECTING...</span>
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>

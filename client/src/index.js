@@ -3,6 +3,10 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './css/style.css'
+import './css/auth.css'
+import './css/situation-room.css'
+import './css/submitResult.css'
+import './css/situationBroadcast.css'
 
 
 // import NewsAPI from '../services/newsAPI';
@@ -17,7 +21,11 @@ import CollegeForm from '../component/collegeForm';
 import CollegeList from '../component/collegeList';
 import AchievementForm from '../component/achievementForm';
 import AchievementList from '../component/achivementList';
-
+import SituationRoom from '../component/situation-room';
+import Signup from '../component/signUp';
+import Login from '../component/login';
+import SubmitResults from '../component/submitResult';
+import SituationBroadcast from '../component/situationBroadcast';
 
 
 
@@ -118,6 +126,25 @@ async function init(){
         break;
         case '/water-supply.html':
             new AchievementList(global, utils);
+        break;
+        case '/sign-up.html':
+            new Signup(global, utils);
+        break;
+        case '/login.html':
+            new Login(global, utils);
+        break;
+        case '/situation-room.html':
+             new SituationBroadcast(global)
+        break;
+        case '/situation-management.html':
+            new SituationRoom()
+             alert('Youre in sitation management room')
+        break;
+        case '/submit-result.html':
+            new SubmitResults(global)
+             alert('Youre in sitation management room')
+        break;
+
             
         
     }

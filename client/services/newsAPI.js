@@ -24,14 +24,17 @@ class NewsAPI{
     }
 
     
-    postNews(data, endPoint, global){
-        
-      return   axios.post(`${global.APIURL}${endPoint}`, data)
-    }
+    postNews(data, endPoint, global) {
+    const url = `${global.APIURL}${endPoint}`;
 
-    updateNews(id, data, endPoint){
-        return axios.put(`${global.APIURL}${endPoint}/${id}`, data)
-    }
+    return axios.post(url, data)
+        .then(response => {
+            return response;
+        })
+        .catch(error => {
+            throw error;
+        });
+}
 
     deleteNews(id, endPoint){
        

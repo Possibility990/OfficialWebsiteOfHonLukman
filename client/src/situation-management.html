@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ayiwola Election Situation Room Dashboard">
+    <title>Ayiwola Situation Room</title>
+</head>
+
+<body class="situation-room">
+
+    <div class="dashboard-wrapper">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <h4>AYIWOLA</h4>
+                <span>SITUATION ROOM</span>
+            </div>
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="#" class="sidebar-link active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class="sidebar-link">
+                    <i class="fas fa-landmark"></i>
+                    <span>LGAs</span>
+                </a>
+
+                <a href="#" class="sidebar-link">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Wards</span>
+                </a>
+
+                <a href="#" class="sidebar-link">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Polling Units</span>
+                </a>
+
+                <p class="menu-heading mt-4">ELECTION MANAGEMENT</p>
+
+                <a href="#" class="sidebar-link">
+                    <i class="fas fa-file-signature"></i>
+                    <span>Submit Results</span>
+                </a>
+
+                <a href="#" class="sidebar-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Result Summaries</span>
+                </a>
+
+                <a href="#" class="sidebar-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Manage Results</span>
+                </a>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="#" class="sidebar-link">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP NAVIGATION -->
+            <header class="topbar">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <button
+                        class="btn sidebar-toggle d-lg-none"
+                        id="sidebarToggle"
+                        type="button"
+                        aria-label="Open navigation"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h5 class="mb-0">Dashboard</h5>
+                        <small class="text-muted">
+                            Ayiwola Federal Constituency
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="election-info">
+                    <span class="status-dot"></span>
+                    <span>2027 General Election</span>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <section class="dashboard-container">
+
+                <div class="welcome-section">
+                    <div>
+                        <h3>Election Overview</h3>
+                        <p class="text-muted">
+                            Monitor election activities across Ayiwola Federal Constituency.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- STATISTICS CARDS -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <p>Total LGAs</p>
+                            <h3>3</h3>
+                            <small>Constituency LGAs</small>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon gold">
+                                <i class="fas fa-map"></i>
+                            </div>
+                            <p>Total Wards</p>
+                            <h3>--</h3>
+                            <small>Across all LGAs</small>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <p>Polling Units</p>
+                            <h3>299</h3>
+                            <small>Registered polling units</small>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <p>Results Received</p>
+                            <h3>--</h3>
+                            <small>Submitted polling units</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- COVERAGE AND QUICK ACTIONS -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-lg-8">
+                        <div class="content-card h-100">
+
+                            <div class="card-heading">
+                                <div>
+                                    <h5>Polling Unit Coverage</h5>
+                                    <p>Result submission progress</p>
+                                </div>
+                            </div>
+
+                            <div class="coverage-number">
+                                <h2>--%</h2>
+                                <span>Coverage</span>
+                            </div>
+
+                            <div class="progress coverage-progress">
+                                <div
+                                    class="progress-bar"
+                                    role="progressbar"
+                                    style="width: 0%"
+                                    aria-valuenow="0"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100">
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-2">
+                                <small>0 results received</small>
+                                <small>299 polling units</small>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-4">
+                        <div class="content-card h-100">
+
+                            <div class="card-heading">
+                                <h5>Quick Actions</h5>
+                            </div>
+
+                            <div class="quick-actions">
+
+                                <a href="#" class="quick-action">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>Submit New Result</span>
+                                    <i class="fas fa-chevron-right ms-auto"></i>
+                                </a>
+
+                                <a href="#" class="quick-action">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>View Result Summaries</span>
+                                    <i class="fas fa-chevron-right ms-auto"></i>
+                                </a>
+
+                                <a href="#" class="quick-action">
+                                    <i class="fas fa-map-marked-alt"></i>
+                                    <span>Explore Polling Units</span>
+                                    <i class="fas fa-chevron-right ms-auto"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- CANDIDATE RESULTS -->
+                <div class="content-card mb-4">
+
+                    <div class="card-heading">
+                        <div>
+                            <h5>Candidate Performance</h5>
+                            <p>Constituency-wide result summary</p>
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Party</th>
+                                    <th>Total Votes</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>Hon. Lukman Mudasiru Alani</td>
+                                    <td><span class="party-badge accord">ACCORD</span></td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Hon. Adedabo Abeeb</td>
+                                    <td><span class="party-badge apc">APC</span></td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+
+                <!-- LGA BREAKDOWN -->
+                <div class="content-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h5>LGA Result Overview</h5>
+                            <p>Submission progress by local government</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Local Government</th>
+                                    <th>Polling Units</th>
+                                    <th>Results Received</th>
+                                    <th>Outstanding</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>Iwo</td>
+                                    <td>170</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Ayedire</td>
+                                    <td>67</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Ola-Oluwa</td>
+                                    <td>62</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <footer class="dashboard-footer">
+                    Ayiwola Election Situation Room &copy; 2027
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+</body>
+</html>

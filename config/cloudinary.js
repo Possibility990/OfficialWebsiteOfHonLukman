@@ -11,8 +11,5 @@ cloudinary.config({
   
 });
 
-console.log('CLOUD_NAME:', process.env.CLOUD_NAME);
-console.log('API_KEY:', process.env.CLOUD_API_KEY);
-console.log('API_SECRET:', process.env.CLOUD_API_SECRET);
 
 module.exports = cloudinary;

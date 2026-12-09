@@ -1,0 +1,98 @@
+# Continuation Prompt: Fix CSS Conflicts in the Ayiwola Election Situation Room
+
+We are continuing work on my **Ayiwola Federal Constituency 2027 Election Situation Room**, built with Node.js, Express, MongoDB, Vanilla JavaScript, Bootstrap 5, Axios and Webpack.
+
+## 1. What we are working on
+
+I currently have two separate frontend pages:
+
+1. **Situation Broadcast (`situation-room.html`)** – the public-facing, read-only election results display.
+2. **Submit Results (`submit-result.html`)** – the page where an authenticated media officer submits polling-unit results.
+
+Both pages have their own CSS files:
+
+- `situationBroadcast.css`
+- `submitResult.css`
+
+However, because the CSS files are imported globally through Webpack, some styles are conflicting and overriding one another.
+
+## 2. Our agreed solution
+
+We have decided to correct the CSS architecture using:
+
+- **CSS hierarchy:** Organise selectors according to their page and component structure.
+- **CSS scoping:** Restrict page-specific styles to the page they belong to.
+- **Unique CSS class names:** Avoid generic class names that can unintentionally affect elements on other pages.
+- **Clear naming conventions:** Use descriptive, page-specific class names for elements and components.
+
+For example, instead of using generic selectors such as:
+
+```css
+.container {}
+.header {}
+.card {}
+button {}
+```
+
+We should use scoped selectors such as:
+
+```css
+.submit-result-page .submit-result-header {}
+.submit-result-page .submit-result-card {}
+
+.situation-broadcast-page .broadcast-header {}
+.situation-broadcast-page .broadcast-card {}
+```
+
+These are examples of the naming approach, not instructions to rename everything blindly.
+
+## 3. What I will provide
+
+I will share the following files:
+
+1. Situation Broadcast HTML.
+2. Situation Broadcast CSS.
+3. Submit Results HTML.
+4. Submit Results CSS.
+
+Please inspect the actual files before proposing changes.
+
+## 4. How I want us to approach the task
+
+Act as a senior frontend developer mentoring me.
+
+- Examine the existing HTML and CSS carefully.
+- Identify the actual selectors causing conflicts.
+- Establish a consistent naming hierarchy for both pages.
+- Make class names unique and scope page-specific styles appropriately.
+- Preserve the existing layouts, colours, responsiveness, spacing and visual appearance.
+- Do not unnecessarily redesign either page.
+- Do not remove existing functionality.
+- Do not introduce new features.
+- Do not change JavaScript functionality unless a corresponding HTML class or ID change makes it absolutely necessary.
+- If a class name must change in the HTML, identify whether the JavaScript also references it before changing it.
+- Preserve IDs used by JavaScript.
+- Avoid unnecessary duplication of CSS.
+- Keep Bootstrap 5 compatibility.
+
+## 5. Important project conventions
+
+- Webpack handles CSS and JavaScript imports.
+- Do not add CDN links or CSS/JavaScript links to the HTML.
+- Use Vanilla JavaScript and Axios, not Fetch.
+- Existing backend functionality and API endpoints should remain untouched.
+- Do not introduce new authentication functionality.
+
+## 6. How I want you to work
+
+Please work step by step.
+
+First, inspect all four files and explain which selectors are conflicting and why.
+
+Next, propose the naming hierarchy and scoping convention.
+
+Then provide the corrected CSS and HTML, preserving the existing functionality and design.
+
+Do not guess the structure of my files. Do not invent class names or elements before inspecting what I provide.
+
+**My priority is to eliminate CSS conflicts while maintaining the existing appearance and functionality of both pages.**
