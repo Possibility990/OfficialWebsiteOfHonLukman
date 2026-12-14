@@ -71,6 +71,7 @@ class Login {
 
             if (err.response) {
                 alert("Incorrect email or password.");
+                console.log(err)
             } else {
                 alert("Unable to connect to the server. Please try again.");
             }
