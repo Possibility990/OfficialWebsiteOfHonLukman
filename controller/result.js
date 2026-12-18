@@ -5,7 +5,8 @@ const PollingUnit = require('../models/PolinUnit')
 const Contest = require('../models/Contest')
 const Candidates = require('../models/Candidate')
 const Election = require('../models/Election')
-
+const LGA = require('../models/LGA')
+const Ward = require('../models/Ward')
 // @des post request
 // route api/auth/result
 // access private
@@ -173,6 +174,130 @@ exports.getResultByContest = async (req, res, next) =>{
     }
 }
 
+
+
+// @desc Get admin result overview
+// @route GET /api/result/admin/:contestId
+// @access Private (Admin)
+
+exports.getAdminResultOverview = async (req, res) => {
+    try {
+        const { contestId } = req.params;
+
+        // Validate contest ID
+        if (!mongoose.isValidObjectId(contestId)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid contest ID'
+            });
+        }
+
+        // Find contest
+        const contest = await Contest.findById(contestId);
+
+        if (!contest) {
+            return res.status(404).json({
+                success: false,
+                message: 'Contest not found'
+            });
+        }
+
+        // Find LGAs belonging to the contest constituency
+        const lgas = await LGA.find({
+            constituency: contest.constituency
+        }).select('_id name');
+
+        const lgaIds = lgas.map(lga => lga._id);
+
+        // Find wards in those LGAs
+        const wards = await Ward.find({
+            lga: { $in: lgaIds }
+        }).select('_id name lga');
+
+        const wardIds = wards.map(ward => ward._id);
+
+        // Find polling units in those wards
+        const pollingUnits = await PollingUnit.find({
+            ward: { $in: wardIds }
+        })
+        .select('_id name code ward')
+        .populate({
+            path: 'ward',
+            select: 'name lga',
+            populate: {
+                path: 'lga',
+                select: 'name'
+            }
+        })
+        .lean();
+
+        const pollingUnitIds = pollingUnits.map(unit => unit._id);
+
+        // Find results submitted for this contest
+        const results = await Result.find({
+            contest: contestId,
+            pollingUnit: { $in: pollingUnitIds }
+        })
+        .populate({
+            path: 'candidateResults.candidate',
+            select: 'name party'
+        })
+        .populate({
+            path: 'submittedBy',
+            select: 'name email'
+        })
+        .populate({
+            path: 'pollingUnit',
+            select: 'name code ward',
+            populate: {
+                path: 'ward',
+                select: 'name lga',
+                populate: {
+                    path: 'lga',
+                    select: 'name'
+                }
+            }
+        })
+        .lean();
+
+        // Identify polling units that have submitted results
+        const submittedIds = new Set(
+            results.map(result => result.pollingUnit._id.toString())
+        );
+
+        // Identify polling units without submitted results
+        const outstanding = pollingUnits.filter(
+            unit => !submittedIds.has(unit._id.toString())
+        );
+
+        return res.status(200).json({
+            success: true,
+            data: {
+                contest,
+                totalLgas: lgas.length,
+                totalWards: wards.length,
+                totalPollingUnits: pollingUnits.length,
+                resultsReceived: results.length,
+                outstandingCount: outstanding.length,
+                collectionProgress: pollingUnits.length
+                    ? Number(
+                        (results.length / pollingUnits.length * 100).toFixed(2)
+                    )
+                    : 0,
+                submitted: results,
+                outstanding
+            }
+        });
+
+    } catch (err) {
+        console.log(err);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Something went wrong'
+        });
+    }
+};
 
 // @desc Update polling Unit result
 //@route /api/result/:resultId

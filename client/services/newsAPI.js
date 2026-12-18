@@ -23,6 +23,10 @@ class NewsAPI{
         return axios.get(`${global.APIURL}${endPoint}/${id}`)
     }
 
+    getData(endPoint, global, config = {}) {
+    return axios.get(`${global.APIURL}${endPoint}`, config);
+    }
+
     
     postNews(data, endPoint, global) {
     const url = `${global.APIURL}${endPoint}`;

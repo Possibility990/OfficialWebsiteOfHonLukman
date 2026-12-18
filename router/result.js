@@ -12,7 +12,8 @@ const {
 createResult,
 getResultByContest,
 updateResult,
-deleteResult
+deleteResult,
+getAdminResultOverview
 
 } = require('../controller/result')
 
@@ -26,5 +27,7 @@ router.route('/:resultId')
 .put(protect, authorize('admin'), updateResult)
 .delete(protect, authorize('admin'), deleteResult)
 
+router.route('/admin/:contestId')
+.get(protect, authorize('admin'), getAdminResultOverview)
 
 module.exports = router

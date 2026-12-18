@@ -194,8 +194,8 @@ module.exports = {
         }),
         new HtmlWebpackPlugin({
         title: 'Webpack App',
-        filename: 'situation-management.html',
-        template: './src/situation-management.html',
+        filename: 'management.html',
+        template: './src/management.html',
         }),
         new HtmlWebpackPlugin({
         title: 'Webpack App',

@@ -411,11 +411,15 @@ class SubmitResults {
             this.submitButton.disabled = true;
             this.submitButton.textContent = 'Submitting...';
 
+            //show spinner
+            this.utils.showSpinner()
             const response = await this.api.post(
                 this.endpoints.results,
                 payload,
                 this.getAuthConfig()
             );
+
+          
 
             this.showAlert(
                 response.data.message || 'Result submitted successfully.',
@@ -434,6 +438,8 @@ class SubmitResults {
             console.error(error);
 
         } finally {
+            // remove spinner
+             this.utils.removeSpinner()
             this.submitButton.disabled = false;
             this.submitButton.innerHTML =
                 '<i class="bi bi-send me-2"></i> Submit Results';
